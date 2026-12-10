@@ -52,10 +52,16 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   void openSection(int index) {
-    Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => SectionScreen(title: labels[language]![index], index: index),
-    ));
-  }
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => SectionScreen(
+        title: labels[language]![index],
+        index: index,
+      ),
+    ),
+  );
+}
 
   @override
   Widget build(BuildContext context) {

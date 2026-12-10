@@ -3,6 +3,23 @@ import 'package:flutter/material.dart';
 const green = Color(0xFF087A35);
 const darkGreen = Color(0xFF075B2A);
 const paleGreen = Color(0xFFEAF8EF);
+Widget safeImage(String path, double width, double height) {
+  return Image.asset(
+    path,
+    width: width,
+    height: height,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) {
+      return Container(
+        width: width,
+        height: height,
+        color: paleGreen,
+        alignment: Alignment.center,
+        child: const Icon(Icons.mosque, color: green, size: 40),
+      );
+    },
+  );
+}
 
 void main() => runApp(const KolfeCouncilApp());
 
